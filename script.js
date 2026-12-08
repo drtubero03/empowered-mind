@@ -139,11 +139,6 @@
       }
     }
 
-    const preselect = new URLSearchParams(window.location.search).get('group');
-    const selectValue = preselect === 'future' ? 'Future Midlife Shift groups' : preselect === 'either' ? 'Either / depending on availability' : 'December 8, 2026 Tuesday group';
-    const cohortChoice = Array.from(form.querySelectorAll('input[name="cohort"]')).find(el => el.value === selectValue);
-    if (cohortChoice) cohortChoice.checked = true;
-
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const submitBtn = form.querySelector('.form-submit');
@@ -338,6 +333,18 @@
   function initMidlifeListForm() {
     const form = document.querySelector('#midlife-list-form');
     if (!form) return;
+
+    // Respect the group-specific links on the group page.
+    const group = new URLSearchParams(window.location.search).get('group');
+    const cohortByGroup = {
+      december: 'December 15, 2026 group',
+      march: 'March 10, 2027 group',
+      may: 'May 12, 2027 group',
+      future: 'Future Midlife Shift groups',
+    };
+    const selectedValue = cohortByGroup[group] || cohortByGroup.december;
+    const selectedRadio = Array.from(form.querySelectorAll('input[name="cohort"]')).find(el => el.value === selectedValue);
+    if (selectedRadio) selectedRadio.checked = true;
 
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
