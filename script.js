@@ -337,12 +337,11 @@
     // Respect the group-specific links on the group page.
     const group = new URLSearchParams(window.location.search).get('group');
     const cohortByGroup = {
-      december: 'December 15, 2026 group',
       march: 'March 10, 2027 group',
       may: 'May 12, 2027 group',
       future: 'Future Midlife Shift groups',
     };
-    const selectedValue = cohortByGroup[group] || cohortByGroup.december;
+    const selectedValue = Object.prototype.hasOwnProperty.call(cohortByGroup, group) ? cohortByGroup[group] : cohortByGroup.future;
     const selectedRadio = Array.from(form.querySelectorAll('input[name="cohort"]')).find(el => el.value === selectedValue);
     if (selectedRadio) selectedRadio.checked = true;
 
